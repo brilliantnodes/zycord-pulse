@@ -6,7 +6,7 @@ Zycord Pulse shows how the Zycord blockchain is used and how it runs: transactio
 network hashrate, block times, reorganisations, the delivery record of scheduled upgrades, issued supply and the road
 to staking. Every chain figure is read from every block on a Zycord full node and decoded with Zycord's own code.
 
-Version **1.2** (24 November 2026): supply wording and FDV use the exact 61.8 million. 1.1: supply endpoints. 1.0: first release.
+Version **1.3** (6 December 2026): development figures are counted automatically once a day. 1.2: supply wording and FDV use the exact 61.8 million. 1.1: supply endpoints. 1.0: first release.
 
 ## What is on the page
 
@@ -15,7 +15,7 @@ Version **1.2** (24 November 2026): supply wording and FDV use the exact 61.8 mi
 | Usage, network & reliability, delivery record, issued supply | Every block, read from our own Zycord full node | Every hour |
 | Seed nodes, reorganisations | Zycord Lab network file | Every hour |
 | Reward schedule, road to staking | Zycord's own parameter code | With a new Zycord release |
-| Development | Public repository `gitlab.com/zycord-group/zycord-node`, dev branch | By hand; date shown on the page |
+| Development | Public repository `gitlab.com/zycord-group/zycord-node`, dev branch | Once a day, automatically; date shown on the page |
 | Market statistics | CoinGecko public API, Layer 1 category | Live in the visitor's browser; saved snapshot every 6 hours |
 | Speed comparison | Chainspect; the Zycord row from our node | Snapshot, date shown in the panel |
 | Mine Zycord calculator | Public RandomX CPU benchmarks; network hashrate from our node | CPU figures are approximate |
@@ -71,6 +71,7 @@ Everything that builds the data is in [`tools/`](tools), so anyone with a synced
 | `tools/export_now.py` | Node status, fee parameters, seed status and reorganisations (numbers only). |
 | `tools/build_site_data.py` | Builds `data/pulse.json`, `data/pulse.js` and the CSV files. |
 | `tools/market_build.py` | Builds the CoinGecko snapshot in `data/market.json` and `data/market.js`. |
+| `tools/dev_build.py` | Counts the development figures from the public Zycord node repository (needs git; reads it as git objects, runs nothing from it). |
 
 The page is static HTML with one vendored library ([d3](https://d3js.org) 7.9.2, ISC licence). It loads no trackers,
 no fonts and no third-party scripts. The only outside request is to CoinGecko's public API, for the market panel.
